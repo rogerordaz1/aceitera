@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:chuches.com.mx)",
+      "WebFetch(domain:img1.wsimg.com)",
+      "Bash(npm install *)",
+      "WebFetch(domain:aceiterachiapaneca.com)",
+      "Bash(npm --version)",
+      "Bash(claude --version)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Lenovo\\\\Downloads\\\\aceitera\" -Force)",
+      "Bash(Select-Object Name, Mode)",
+      "Bash(grep -E \"\\\\.\\(md|txt|html\\)$\")"
+    ]
+  }
+}

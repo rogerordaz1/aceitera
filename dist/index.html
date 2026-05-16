@@ -1,0 +1,316 @@
+<!DOCTYPE HTML>
+<!--
+	Spectral by HTML5 UP — Adaptado para Aceitera La Palma
+-->
+<html>
+	<head>
+		<title>Aceitera La Palma</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="/assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+		<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+		<style>
+			/* ---- VARIABLES DE COLOR ---- */
+			:root {
+				--palma-amber:   #C97D0A;
+				--palma-deep:    #A86200;
+				--palma-red:     #7A2C00;
+				--palma-green:   #1E3D0F;
+				--palma-dark:    #121E0A;
+				--palma-cream:   #FFF5E0;
+				--palma-light:   #F5E6C8;
+			}
+
+			/* ---- FONDO BASE ---- */
+			body {
+				background-color: var(--palma-dark) !important;
+				font-family: 'Lato', sans-serif;
+			}
+
+			/* ---- IMAGEN + OVERLAY DEL BANNER ---- */
+			body.landing #page-wrapper {
+				background-image:
+					linear-gradient(
+						160deg,
+						rgba(18, 30, 10, 0.88) 0%,
+						rgba(122, 44, 0, 0.35) 55%,
+						rgba(18, 30, 10, 0.78) 100%
+					),
+					url("/images/banner.jpg") !important;
+			}
+			body.is-mobile.landing #banner {
+				background-image:
+					linear-gradient(
+						160deg,
+						rgba(18, 30, 10, 0.88) 0%,
+						rgba(122, 44, 0, 0.35) 55%,
+						rgba(18, 30, 10, 0.78) 100%
+					),
+					url("/images/banner.jpg") !important;
+			}
+
+			/* ---- OVERLAY DE PRECARGA ---- */
+			#banner:after {
+				background: var(--palma-dark) !important;
+			}
+			#banner h2 {
+				font-family: 'Playfair Display', serif !important;
+				font-size: 3.4em !important;
+				font-weight: 900;
+				color: var(--palma-amber) !important;
+				text-shadow: 0 2px 28px rgba(0,0,0,0.9), 0 0 60px rgba(0,0,0,0.5);
+				letter-spacing: 0.05em;
+				animation: fadeInUp 1.2s ease forwards;
+				animation-delay: 0.3s;
+				opacity: 0;
+				line-height: 1.15;
+			}
+			#banner h2:before, #banner h2:after {
+				background: var(--palma-amber) !important;
+			}
+			#banner p {
+				color: var(--palma-cream) !important;
+				font-size: 1.15em;
+				line-height: 1.9;
+				text-shadow: 0 1px 10px rgba(0,0,0,0.85);
+				font-family: 'Lato', sans-serif;
+				font-weight: 300;
+				letter-spacing: 0.03em;
+			}
+			#banner .button.primary {
+				background-color: var(--palma-amber) !important;
+				border: 2px solid var(--palma-deep) !important;
+				color: var(--palma-dark) !important;
+				font-weight: 700;
+				letter-spacing: 0.12em;
+				text-shadow: none;
+				box-shadow: 0 0 24px rgba(201, 125, 10, 0.55);
+				transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+				font-family: 'Lato', sans-serif;
+			}
+			#banner .button.primary:hover {
+				background-color: var(--palma-deep) !important;
+				box-shadow: 0 0 38px rgba(168, 98, 0, 0.9);
+				transform: translateY(-2px);
+			}
+
+			@keyframes fadeInUp {
+				0%   { opacity: 0; transform: translateY(18px); }
+				100% { opacity: 1; transform: translateY(0); }
+			}
+
+			/* ---- ÍCONOS SOCIALES ---- */
+			ul.banner-social {
+				list-style: none !important;
+				padding: 0 !important;
+				margin: 2em 0 0 !important;
+				display: flex;
+				justify-content: center;
+				gap: 1em;
+			}
+			ul.banner-social li {
+				padding: 0 !important;
+				border: none !important;
+			}
+			ul.banner-social li a {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 3em;
+				height: 3em;
+				border-radius: 50%;
+				border: 2px solid rgba(201, 125, 10, 0.45) !important;
+				background: rgba(201, 125, 10, 0.12);
+				color: rgba(255, 245, 224, 0.85) !important;
+				font-size: 1.1em;
+				text-decoration: none;
+				transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+				backdrop-filter: blur(4px);
+			}
+			ul.banner-social li a:hover {
+				background: var(--palma-amber);
+				border-color: var(--palma-deep) !important;
+				color: var(--palma-dark) !important;
+				transform: translateY(-4px);
+			}
+			ul.banner-social li a .label { display: none; }
+
+			/* ---- BADGE CONSTRUCCIÓN ---- */
+			#construccion {
+				position: fixed;
+				bottom: 20px;
+				right: 20px;
+				background: rgba(18, 30, 10, 0.95);
+				backdrop-filter: blur(8px);
+				-webkit-backdrop-filter: blur(8px);
+				color: var(--palma-amber);
+				border: 1px solid rgba(201, 125, 10, 0.4);
+				padding: 10px 18px;
+				border-radius: 6px;
+				font-size: 0.78em;
+				font-weight: bold;
+				letter-spacing: 1px;
+				text-transform: uppercase;
+				z-index: 9999;
+				box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+			}
+
+			/* ---- RESPONSIVE ---- */
+			@media (max-width: 768px) {
+				#banner h2 { font-size: 2.2em !important; }
+			}
+		</style>
+	</head>
+	<body class="landing is-preload">
+
+		<!-- Badge Construcción -->
+		<div id="construccion">🚧 Página en construcción</div>
+
+		<div id="page-wrapper">
+
+			<!-- ======== BANNER ======== -->
+			<section id="banner">
+				<div class="inner">
+					<h2>Aceitera<br />La Palma</h2>
+					<p>Del fruto a tu cocina — aceite de palma puro,<br />
+					producido con calidad y responsabilidad.<br />
+					Tradición, naturaleza y excelencia en cada gota.</p>
+					<ul class="actions special" style="margin-top:2em;">
+						<li><a href="#" class="button primary">Conócenos</a></li>
+					</ul>
+					<ul class="banner-social">
+						<li><a href="#" class="icon brands fa-facebook-f" title="Facebook"><span class="label">Facebook</span></a></li>
+						<li><a href="#" class="icon brands fa-instagram" title="Instagram"><span class="label">Instagram</span></a></li>
+						<li><a href="#" class="icon brands fa-whatsapp" title="WhatsApp"><span class="label">WhatsApp</span></a></li>
+					</ul>
+				</div>
+			</section>
+
+			<!-- ======== NOSOTROS ======== -->
+			<!--
+			<section id="nosotros">
+				<div class="inner">
+					<h2>Quiénes Somos</h2>
+					<div class="divider"></div>
+					<p>
+						Somos una empresa dedicada a la producción y distribución de aceite de palma de la más alta calidad.
+						Desde nuestras plantaciones, procesamos el fruto de la palma con tecnología moderna y estándares rigurosos
+						para ofrecer un aceite puro, natural y versátil, apto para uso alimentario e industrial.
+						Trabajamos con responsabilidad ambiental y compromiso con las comunidades productoras.
+					</p>
+				</div>
+			</section>
+			-->
+
+			<!-- ======== PRODUCTOS ======== -->
+			<!--
+			<section id="productos">
+				<div class="inner">
+					<h2>Nuestros Productos</h2>
+					<div class="divider"></div>
+					<div class="productos-grid">
+						<div class="producto-card">
+							<span class="icon">🫙</span>
+							<h3>Aceite de Palma Refinado</h3>
+							<p>Aceite de palma refinado, blanqueado y desodorizado. Ideal para frituras, repostería y uso industrial alimentario.</p>
+						</div>
+						<div class="producto-card">
+							<span class="icon">🌿</span>
+							<h3>Aceite de Palma Crudo</h3>
+							<p>Aceite crudo prensado en frío, rico en carotenos y vitamina E. Para procesadoras y refinerías.</p>
+						</div>
+						<div class="producto-card">
+							<span class="icon">📦</span>
+							<h3>Aceite en Bidón y Granel</h3>
+							<p>Disponible en presentaciones de 5 L, 20 L y a granel en tanquero. Para distribuidores y industria.</p>
+						</div>
+						<div class="producto-card">
+							<span class="icon">🚛</span>
+							<h3>Distribución Regional</h3>
+							<p>Entrega directa a plantas procesadoras, supermercados y distribuidores mayoristas en toda la región.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+			-->
+
+			<!-- ======== VALORES ======== -->
+			<!--
+			<section id="valores">
+				<div class="inner">
+					<h2>Nuestros Compromisos</h2>
+					<div class="divider"></div>
+					<div class="valores-grid">
+						<div class="valor-item">
+							<span class="icon">🌱</span>
+							<h3>Sustentabilidad</h3>
+							<p>Gestionamos nuestras plantaciones con buenas prácticas agrícolas que protegen el suelo y la biodiversidad.</p>
+						</div>
+						<div class="valor-item">
+							<span class="icon">✅</span>
+							<h3>Calidad Certificada</h3>
+							<p>Cada lote pasa por controles físico-químicos que garantizan pureza, acidez y estabilidad óptimas.</p>
+						</div>
+						<div class="valor-item">
+							<span class="icon">🤝</span>
+							<h3>Apoyo Local</h3>
+							<p>Trabajamos junto a productores locales, generando empleo digno y desarrollo en nuestras comunidades.</p>
+						</div>
+						<div class="valor-item">
+							<span class="icon">⚡</span>
+							<h3>Entrega Oportuna</h3>
+							<p>Logística confiable para que el aceite llegue en tiempo y forma a cada punto de destino.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+			-->
+
+			<!-- ======== CONTACTO ======== -->
+			<!--
+			<section id="contacto">
+				<div class="inner">
+					<h2>Contáctanos</h2>
+					<div class="divider"></div>
+					<p>
+						¿Eres distribuidor, procesadora o supermercado?<br />
+						Escríbenos y cuéntanos tus necesidades — tenemos el volumen y la calidad que buscas.
+					</p>
+					<div class="contacto-links">
+						<a href="#" class="contacto-btn whatsapp">
+							<i class="fab fa-whatsapp"></i> WhatsApp
+						</a>
+						<a href="#" class="contacto-btn facebook">
+							<i class="fab fa-facebook-f"></i> Facebook
+						</a>
+						<a href="#" class="contacto-btn instagram">
+							<i class="fab fa-instagram"></i> Instagram
+						</a>
+					</div>
+				</div>
+			</section>
+			-->
+
+			<!-- ======== FOOTER ======== -->
+			<!--
+			<footer id="footer">
+				<span class="palma-icon">🌴</span>
+				<p>&copy; 2026 Aceitera La Palma &mdash; Todos los derechos reservados.</p>
+				<p style="margin-top:0.5em;">Calidad natural desde la plantación.</p>
+			</footer>
+			-->
+
+		</div><!-- /page-wrapper -->
+
+		<!-- Scripts -->
+		<script src="/assets/js/jquery.min.js"></script>
+		<script src="/assets/js/jquery.scrollex.min.js"></script>
+		<script src="/assets/js/jquery.scrolly.min.js"></script>
+		<script src="/assets/js/browser.min.js"></script>
+		<script src="/assets/js/breakpoints.min.js"></script>
+		<script src="/assets/js/util.js"></script>
+		<script src="/assets/js/main.js"></script>
+
+	</body>
+</html>
